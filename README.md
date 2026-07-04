@@ -61,7 +61,7 @@ Claude skills live in a `SKILL.md` inside a folder that matches the skill's name
 
 **Personal (all your projects):**
 ```bash
-git clone https://github.com/<you>/choose-ontario-agent.git
+git clone https://github.com/Arthurz7887/choose-ontario-agent.git
 cp -r choose-ontario-agent ~/.claude/skills/choose-ontario-agent
 ```
 
