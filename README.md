@@ -1,9 +1,10 @@
 # Choose an Ontario Real Estate Agent — Claude Skill
 
-A **vendor-neutral** Claude skill that helps Ontario consumers — **buyers and sellers** —
-evaluate, interview, and verify a real estate agent. It teaches you *how to judge* an
-agent (it never recommends a specific one), explains the rules that protect you under
-**TRESA** and **RECO**, and can run an online background check on an agent you're
+A **vendor-neutral** Claude skill that helps Ontario consumers — **home buyers,
+sellers, tenants, and landlords** — evaluate, interview, and verify a residential
+real estate agent. It teaches you *how to judge* an agent (it never recommends a
+specific one), explains the rules that protect you under **TRESA**, **RECO**, and
+(for rentals) the **RTA**, and can run an online background check on an agent you're
 considering.
 
 > ⚖️ Educational only — **not legal advice**, and **not an endorsement of any agent or
@@ -29,10 +30,24 @@ reach your own.
 | **Interview Script / Checklist** | Ready-to-use questions (separate buyer and seller sets), optional scoring rubric |
 | **Agent Research Report** | An online background check → neutral dossier with sources and gaps flagged |
 | **Comparison Matrix** | 2+ candidates scored side-by-side on the same criteria |
-| **Red-Flag Review** | Describe an interaction; get the TRESA / RECO provisions it may implicate and next steps |
+| **Red-Flag Review** | Describe an interaction; get the TRESA / RECO / RTA provisions it may implicate and next steps |
 
-**Covers both sides of the deal:** separate evaluation criteria and interview scripts
-for a **buyer's agent** and a **listing (seller's) agent**.
+**Four audiences, four question sets:** separate evaluation criteria and interview
+scripts for a **buyer's agent**, a **listing (seller's) agent**, a **tenant's agent**
+(yes, tenants can have one — the landlord usually pays), and a **landlord's leasing
+agent**. Commercial clients get an honest routing note: RECO verification transfers,
+but the residential criteria don't — and the skill says so instead of mis-serving them.
+
+**Beyond checklists — capability tests.** Every agent has rehearsed interview answers.
+The skill includes answer keys for scenario questions (multiple offers, low appraisal,
+failed conditions), a walk-through-your-CMA test, public sold-data spot checks, and a
+referral-fee integrity test — so you grade competence, not confidence.
+
+**Consumer-protection facts most guides skip:** the mandatory RECO Information Guide,
+the required disclosure of how many competing offers exist, holdover-clause commission
+traps, deposit trust-account rules and RECO deposit insurance, why there's NO
+cooling-off on resale (but 10 days on new condos), illegal rental deposits, rental
+scam defence, and tenant-screening rules under the Human Rights Code.
 
 ---
 
@@ -81,22 +96,26 @@ Just talk naturally — the skill triggers on intent, not a magic command:
 
 - "How do I choose a buyer's agent in the GTA?"
 - "I'm selling a condo in Ottawa — what should I ask listing agents?"
+- "Do I need a realtor to rent an apartment in Toronto? Who pays them?"
+- "I'm renting out my condo — how do I pick a leasing agent?"
 - "Research this agent for me: Jane Smith, XYZ Realty, Mississauga."
-- "Compare these two agents for me."
 - "My agent wants me to waive the inspection on every offer — is that normal?"
-- "Explain the BRA — do I have to sign one just to see houses?"
+- "The landlord's agent is asking for a damage deposit — is that legal?"
+- "怎么选地产经纪？" (responds in your language; official terms stay in English with glosses)
 
 ---
 
 ## Design principles
 
-- **Vendor-neutral** — no named recommendations, ever.
+- **Vendor-neutral** — no named recommendations, ever. It even tells sellers when the
+  no-agent path (private sale with a lawyer, or mere posting) is worth considering.
 - **Evidence over opinion** — every claim about an agent must be verifiable from a
-  public source, with the source cited.
-- **Buyer ≠ seller** — the two sides are evaluated on different criteria.
-- **Consumer protection first** — it surfaces red flags, pressure tactics, and when to
-  report to RECO.
-- **Honest about limits** — unverified is labeled unverified; it won't guess.
+  public source, with the source cited; capability tests over self-reported claims.
+- **Four perspectives, four criteria sets** — buyer ≠ seller ≠ tenant ≠ landlord.
+- **Consumer protection first** — it surfaces red flags, pressure tactics, illegal
+  practices, and when (and how) to report to RECO — including what RECO cannot do.
+- **Honest about limits** — unverified is labeled unverified; it never states a
+  verification result it didn't actually retrieve.
 
 ---
 
@@ -104,8 +123,10 @@ Just talk naturally — the skill triggers on intent, not a magic command:
 
 - **Ontario only.** Other provinces have different regulators and legislation. The skill
   declines out-of-province questions rather than guessing.
+- **Residential only.** Commercial clients get a short honest routing section (RECO
+  verification transfers; the evaluation criteria don't), not full guidance.
 - **Not legal, mortgage, or tax advice.** It refers you to the right licensed
-  professional.
+  professional — and LTB dispute strategy is out of scope.
 - **Regulations change.** The embedded TRESA/RECO summary carries a *staleness guard*
   and a last-reviewed date; for consequential decisions it will re-verify against a live
   official source before relying on a specific rule.
@@ -121,6 +142,11 @@ The regulatory content was verified against primary and official sources
 - [RECO — Make sure your agent is registered](https://www.reco.on.ca/consumers/make-sure-your-real-estate-agent-is-registered)
 - [RECO Registrant Search](https://registrantsearch.reco.on.ca/)
 - [OREA — TRESA](https://www.orea.com/tresa)
+- [LTB — Residential Tenancies Act guides](https://tribunalsontario.ca/ltb/)
+- [Ontario — Residential rent increases & Standard Lease](https://www.ontario.ca/page/rental-housing)
+- [OHRC — Human Rights and rental housing (O. Reg. 290/98)](https://www.ohrc.on.ca/)
+- [Tarion](https://www.tarion.com/) / [HCRA Ontario Builder Directory](https://obd.hcraontario.ca/)
+- [FINTRAC — real estate sector obligations](https://fintrac-canafe.canada.ca/)
 
 If you spot an outdated rule or a broken link, please open an issue (see below).
 
